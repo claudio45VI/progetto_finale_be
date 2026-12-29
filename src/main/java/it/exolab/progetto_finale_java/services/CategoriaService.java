@@ -38,7 +38,7 @@ public class CategoriaService {
     }
 
 
-    //crea una nuova categoria
+    //crea una nuova categoria (non possono esserci due categorie uguali)
     public Categoria save(Categoria nuovaCategoria){
         if(categoriaRepository.existsByNome(nuovaCategoria.getNome())){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Esiste già una categoria con questo nome");

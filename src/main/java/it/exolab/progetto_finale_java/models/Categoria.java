@@ -20,7 +20,7 @@ public class Categoria {
     @NotBlank                                                  //controllo: la stringa non deve essere null, vuota o fatta solo di spazi
     @Size(max = 50)                                            //controllo: la stringa non deve superare i 50 caratteri
     @Column(unique = true, length = 50)                        //colonna univoca con VARCHAR(50)
-    private String nome;
+    private String nome;                                       //categoria esempio fantasy
 
     public Long getId() {
         return id;

@@ -26,7 +26,7 @@ public class CategoriaController {
     private CategoriaService categoriaService;
 
 
-    //GET /api/categorie
+    //GET /api/categorie -> restituisce tutte le categorie
     @GetMapping
     public List<Categoria> findAll(){
         return categoriaService.findAll();
