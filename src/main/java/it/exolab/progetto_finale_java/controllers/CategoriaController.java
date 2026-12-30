@@ -18,7 +18,7 @@ import it.exolab.progetto_finale_java.services.CategoriaService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/categorie")
+@RequestMapping("/api")
 public class CategoriaController {
     
     //Spring inietta automaticamente la Service in questo campo
@@ -26,22 +26,24 @@ public class CategoriaController {
     private CategoriaService categoriaService;
 
 
+    //CLIENTE (anche senza login)
     //GET /api/categorie -> restituisce tutte le categorie
-    @GetMapping
+    @GetMapping("/categorie")
     public List<Categoria> findAll(){
         return categoriaService.findAll();
     }
     
 
     //GET /api/categorie/{id} -> restituisce la categoria con quell'id
-    @GetMapping("/{id}")
+    @GetMapping("/categorie/{id}")
     public Categoria findById(@PathVariable Long id){
         return categoriaService.findById(id);
     }
 
 
-    //POST /api/categorie
-    @PostMapping
+    //ADMIN (indirizzi protetti da ControlloAdmin)
+    //POST /api/admin/categorie -> crea una nuova categoria
+    @PostMapping("/admin/categorie")
     @ResponseStatus(HttpStatus.CREATED)                                 //se la richiesta POST viene eseguita correttamente, il server restituisce il codice HTTP 201 (Created).
     public Categoria save(@Valid @RequestBody Categoria categoria){     //@Valid permette il controllo di @NotBlank e @Size nella classe model
         return categoriaService.save(categoria);                        //@RequestBody trasforma il JSON inviato dall'utente in un oggetto Categoria,  perchè Java lavora con gli oggetti e non direttamente con il JSON
@@ -49,8 +51,8 @@ public class CategoriaController {
 
 
 
-    //PUT /api/categorie/{id} -> modifica il nome di una categoria
-    @PutMapping("/{id}")
+    //PUT /api/admin/categorie/{id} -> modifica il nome di una categoria
+    @PutMapping("/admin/categorie/{id}")
     public Categoria update(@PathVariable Long id, @Valid @RequestBody Categoria categoria){
         return categoriaService.update(id, categoria);
     }
