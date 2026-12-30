@@ -27,38 +27,38 @@ public class Prodotto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    @Size(max = 100)
-    private String nome;                                    //titolo del libro
+    @NotBlank(message = "Il titolo è obbligatorio")
+    @Size(max = 100, message = "Il titolo può avere al massimo 100 caratteri")
+    private String nome;                                                       //titolo del libro
 
-    @NotBlank
-    @Size(max = 100)
+    @NotBlank(message = "L'autore è obbligatorio")
+    @Size(max = 100, message = "L'autore può avere al massimo 100 caratteri")
     private String autore;
 
     @Column(columnDefinition = "TEXT")
-    private String descrizione;                             //nel database la colonna è di tipo TEXT, per testi più lunghi
+    private String descrizione;                                       //nel database la colonna è di tipo TEXT, per testi più lunghi
 
-    @NotNull                                                //controllo: il prezzo deve esserci 
-    @Positive                                               //controllo: il prezzo deve essere maggiore di zero
+    @NotNull(message = "Il prezzo è obbligatorio")                    //controllo: il prezzo deve esserci (NotNull per i numeri, NotBlank per le strighe)
+    @Positive(message = "Il prezzo deve essere maggiore di zero")     //controllo: il prezzo deve essere maggiore di zero
     private BigDecimal prezzo;
 
+    @NotNull(message = "La giacenza è obbligatoria")
+    @Min(value = 0, message = "La giacenza non può essere negativa") //controllo: le copie non devono scendere sotto lo 0
+    private Integer giacenza;                                        //copie disponibili
+
+    @Size(max = 500, message = "Il percorso dell'immagine può avere al massimo 500 caratteri")                                       
+    private String immagine;                                         //percorso immagine
+
     @NotNull
-    @Min(0)                                                 //controllo: le copie non devono scendere sotto lo 0
-    private Integer giacenza;                               //copie disponibili
+    private Boolean attivo = true;                                   //false = tolto dal catalogo
 
-    @Size(max = 500)                                        //limito a 500 il percorso dell'immagine 
-    private String immagine;                                //percorso immagine
-
-    @NotNull
-    private Boolean attivo = true;                          //false = tolto dal catalogo
-
-    @ManyToMany                                             //relazione molti a molti, un libro può avere più categorie, una categoria può avere più libri
-    @JoinTable(                                             //annotazione tabella ponte
-        name = "prodotto_categoria",                        //nome della tabella ponte
-        joinColumns = @JoinColumn(name = "prodotto_id"),        //colonna (fk) che punta alla pk di libro
-        inverseJoinColumns = @JoinColumn(name = "categoria_id") //colonna (fk) che punta alla pk di categoria
+    @ManyToMany                                                      //relazione molti a molti, un libro può avere più categorie, una categoria può avere più libri
+    @JoinTable(                                                      //annotazione tabella ponte
+        name = "prodotto_categoria",                                 //nome della tabella ponte
+        joinColumns = @JoinColumn(name = "prodotto_id"),             //colonna (fk) che punta alla pk di libro
+        inverseJoinColumns = @JoinColumn(name = "categoria_id")      //colonna (fk) che punta alla pk di categoria
     )
-    private Set<Categoria> categorie = new HashSet<>();     //categorie di questo libro
+    private Set<Categoria> categorie = new HashSet<>();              //categorie di questo libro
 
     public Long getId() {
         return id;

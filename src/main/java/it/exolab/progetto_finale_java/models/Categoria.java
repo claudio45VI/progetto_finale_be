@@ -13,14 +13,14 @@ import jakarta.validation.constraints.Size;
 @Table(name = "categoria")
 public class Categoria {
     
-    @Id                                                        //chiave primaria della tabella
-    @GeneratedValue(strategy=GenerationType.IDENTITY)          //auto increment
+    @Id                                                                                      //chiave primaria della tabella
+    @GeneratedValue(strategy=GenerationType.IDENTITY)                                        //auto increment
     private Long id;
 
-    @NotBlank                                                  //controllo: la stringa non deve essere null, vuota o fatta solo di spazi
-    @Size(max = 50)                                            //controllo: la stringa non deve superare i 50 caratteri
-    @Column(unique = true, length = 50)                        //colonna univoca con VARCHAR(50)
-    private String nome;                                       //categoria esempio fantasy
+    @NotBlank(message = "Il nome della categoria è obbligatorio")                            //controllo: la stringa non deve essere null, vuota o fatta solo di spazi
+    @Size(max = 50, message = "Il nome della categoria può avere al massimo 50 caratteri")   //controllo: la stringa non deve superare i 50 caratteri
+    @Column(unique = true, length = 50)                                                      //colonna univoca con VARCHAR(50)
+    private String nome;                                                                     //categoria esempio fantasy
 
     public Long getId() {
         return id;
