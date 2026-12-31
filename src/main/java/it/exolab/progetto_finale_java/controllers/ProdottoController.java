@@ -47,7 +47,7 @@ public class ProdottoController {
 
 
 
-    //ADMIN 
+    //ADMIN     (tutto ciò che inizia con /api/admin è protetto da ControlloAdmin)
     //GET /api/admin/prodotti -> mostra tutti i libri, anche quelli disattivati(non in vendita)
     @GetMapping("/admin/prodotti")
     public List<Prodotto> findAll(){

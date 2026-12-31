@@ -32,7 +32,7 @@ public class UtenteController {
     //POST /api/utenti/login -> controlla email e password, se sono giuste restituisce l'utente, e apre la sessione
     @PostMapping("/login")
     public Utente login(@RequestBody Utente utente, HttpSession session){
-        Utente utenteLoggato = utenteService.login(utente.getEmail(), utente.getPassword());            //se le credenziali sono sbagliate il metodo login della service lo ferma
+        Utente utenteLoggato = utenteService.login(utente.getEmail(), utente.getPassword());      //se le credenziali sono sbagliate il metodo login della service lo ferma
         session.setAttribute("utente", utenteLoggato);                                            //l'utente che ha fatto il login viene salvato nella sessione
         return utenteLoggato;
     }

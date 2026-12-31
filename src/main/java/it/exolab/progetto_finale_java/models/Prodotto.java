@@ -55,7 +55,7 @@ public class Prodotto {
     @ManyToMany                                                      //relazione molti a molti, un libro può avere più categorie, una categoria può avere più libri
     @JoinTable(                                                      //annotazione tabella ponte
         name = "prodotto_categoria",                                 //nome della tabella ponte
-        joinColumns = @JoinColumn(name = "prodotto_id"),             //colonna (fk) che punta alla pk di libro
+        joinColumns = @JoinColumn(name = "prodotto_id"),             //colonna (fk) che punta alla pk di prodotto (libro)
         inverseJoinColumns = @JoinColumn(name = "categoria_id")      //colonna (fk) che punta alla pk di categoria
     )
     private Set<Categoria> categorie = new HashSet<>();              //categorie di questo libro
